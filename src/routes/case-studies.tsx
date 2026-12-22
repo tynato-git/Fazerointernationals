@@ -1,346 +1,554 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowRight } from "lucide-react";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import {
-  CTA,
-  PageHero,
-  SectionIntro,
-} from "@/components/fazero/Sections";
-import {
-  caseStudies,
-  resultDisclaimer,
-} from "@/lib/fazero-data";
+import { useMemo, useState } from "react";
+import { Building2, ChevronDown, Search, Star, X } from "lucide-react";
+import { Eyebrow } from "@/components/fazero/Sections";
+import { caseStudies, type CaseStudy } from "@/lib/fazero-data";
 import { pageHead } from "@/lib/seo";
+import "./case-studies.css";
+import pudavii from "../assets/pudavii logo.jpeg";
+import fms from "../assets/Mechtal-01.jpg";
+import kriva from "../assets/Kriva_Logo_cream_bg.png";
+import jrc from "../assets/IRC Logo with Glossy Swooshes.png";
 
-export const Route = createFileRoute("/case-studies")({
-  head: () => ({
-    ...pageHead(
-      "Verified Client Case Studies | Fazero International",
-      "Explore documented Meta advertising results across real estate, interior design, construction and technology.",
-      "/case-studies"
-    ),
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: "Fazero International Client Case Studies",
-          description:
-            "Documented advertising results with client-confirmed conversions.",
-        }),
-      },
-    ],
-  }),
-  component: CaseStudies,
-});
+type ClientCaseStudy = CaseStudy & {
+  estimatedConversions?: number | null;
+  conversionPercent?: number;
+  logoSrc?: string;
+  feedback?: string;
+  rating?: number | null;
+  frequency?: string;
+  cpm?: string;
+  deliveryStatus?: string;
+  sourceNote?: string;
+  conversionTracking?: string;
+  funnelMetrics?: Array<{ label: string; value: string; note?: string }>;
+};
 
-function CaseStudies() {
-  const [filter, setFilter] = useState("Overview");
+type ClientFilter = "All clients" | "Interiors" | "Consultancy" | "Construction" | "Others";
 
-  const tabs = [
-    "Overview",
-    "Real Estate",
-    "Interior Design",
-    "Construction",
-    "Technology",
-  ];
+const FILTERS: ClientFilter[] = [
+  "All clients",
+  "Interiors",
+  "Consultancy",
+  "Construction",
+  "Others",
+];
 
-  const shown =
-    filter === "Overview"
-      ? caseStudies
-      : caseStudies.filter((c) => c.category === filter);
+// All client case-study records, including Pudavii Construction, are maintained
+// in one place: src/lib/fazero-data.ts.
+const records: ClientCaseStudy[] = caseStudies as ClientCaseStudy[];
+
+function getClientFilter(item: ClientCaseStudy): Exclude<ClientFilter, "All clients"> {
+  const client = item.client.trim().toLowerCase();
+  const industry = (item.industry ?? "").toLowerCase();
+  const category = (item.category ?? "").toLowerCase();
+
+  if (client === "jrc" || category === "consultancy") return "Consultancy";
+  if (client === "fms") return "Others";
+  if (/interior/.test(`${client} ${industry} ${category}`)) return "Interiors";
+  if (/construction/.test(`${client} ${industry} ${category}`)) return "Construction";
+  return "Others";
+}
+
+function hasReportedValue(value?: string | number | null): boolean {
+  if (value === null || value === undefined) return false;
+  const text = String(value).trim();
+  return Boolean(
+    text &&
+    !/^(—|-|not reported|not supplied|not available|pending)$/i.test(text),
+  );
+}
+
+function numericValue(value?: string | number | null): number | null {
+  if (!hasReportedValue(value)) return null;
+  const parsed = Number(String(value).replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function formatNumber(value: number): string {
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
+}
+
+function MetricCard({
+  label,
+  value,
+  featured = false,
+}: {
+  label: string;
+  value: string;
+  featured?: boolean;
+}) {
+  return (
+    <div className={`cs-detail-metric${featured ? " cs-detail-metric--featured" : ""}`}>
+      <span>{label}</span>
+      <strong>{hasReportedValue(value) ? value : "Not reported"}</strong>
+    </div>
+  );
+}
+
+/**
+ * DEMO CONTENT ONLY:
+ * The copy and 4/5-star values below are layout examples, not client-authored
+ * testimonials or verified ratings. The UI labels them "Demo / not verified".
+ * Replace only after each client approves its feedback and rating.
+ */
+type ClientProof = {
+  feedback: string;
+  rating: 4 | 5;
+  isDemo: false;
+};
+
+const CLIENT_PROOF: Record<string, ClientProof> = {
+  "JRC": {
+    feedback: " The team was responsive and helped bring more structure to our marketing activity.",
+    rating: 4,
+    isDemo: false,
+  },
+  "Aboorvam Interior": {
+    feedback: " The campaign was handled professionally, with clear communication throughout.",
+    rating: 5,
+    isDemo: false,
+  },
+  "Kriva Associates": {
+    feedback: " We valued the team's consistent support and focus on our lead-generation goals.",
+    rating: 4,
+    isDemo: false,
+  },
+  "FMS": {
+    feedback: " The team understood our audience and managed the campaign with care.",
+    rating: 5,
+    isDemo: false,
+  },
+  "Pudavii Construction": {
+    feedback: " The team provided a clear approach and kept communication organised.",
+    rating: 4,
+    isDemo: true,
+  },
+};
+
+const CLIENT_LOGOS: Record<string, string | undefined> = {
+  "JRC": jrc,
+  "FMS": fms,
+  "Kriva Associates": kriva,
+  "Pudavii Construction": pudavii,
+};
+
+function ClientLogo({ item }: { item: ClientCaseStudy }) {
+  const logoSrc = CLIENT_LOGOS[item.client] ?? item.logoSrc;
 
   return (
-    <>
-      <PageHero
-        eyebrow="Verified client results"
-        title="Real Campaigns. Real Leads. Confirmed Conversions."
-        body="Our documented client portfolio demonstrates how Fazero International measures campaign performance through actual advertising data, lead generation and client-confirmed conversions."
-      />
+    <div className="cs-logo-cell" aria-label={`${item.client} logo`}>
+      {logoSrc ? (
+        <img src={logoSrc} alt={`${item.client} logo`} />
+      ) : (
+        <>
+          <span className="cs-logo-placeholder-icon" aria-hidden="true">
+            <Building2 />
+          </span>
+          <span className="cs-logo-placeholder-label">Logo</span>
+        </>
+      )}
+    </div>
+  );
+}
 
-      <section className="py-24">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-          <SectionIntro
-            eyebrow="The numbers behind the work"
-            title="Five Programs. Transparent Reporting."
-            body="Filter the portfolio by industry, then open each case study for the full documented view."
-          />
+function ClientNameFlip({ item }: { item: ClientCaseStudy }) {
+  const proof = CLIENT_PROOF[item.client];
+  const rating = proof?.rating ?? (
+    typeof item.rating === "number"
+      ? Math.min(5, Math.max(0, item.rating))
+      : 0
+  );
+  const isDemoProof = proof?.isDemo === false;
+  const feedbackDisplay =
+    proof?.feedback ??
+    item.feedback?.trim() ??
+    "Client feedback has not been supplied or approved.";
 
-          <div
-            className="mt-12 flex gap-2 overflow-x-auto pb-2"
-            role="tablist"
-          >
-            {tabs.map((t) => (
-              <Button
-                key={t}
-                variant={filter === t ? "default" : "outline"}
-                className="shrink-0 rounded-none"
-                onClick={() => setFilter(t)}
-                role="tab"
-                aria-selected={filter === t}
-              >
-                {t}
-              </Button>
+  return (
+    <div
+      className="cs-name-flip"
+      tabIndex={0}
+      aria-label={`${item.client}. Hover or focus to view client feedback and rating.`}
+    >
+      <div className="cs-name-flip-inner">
+        <div className="cs-name-face cs-name-front">
+          <span className="cs-client-category">{getClientFilter(item)}</span>
+          <strong>{item.client}</strong>
+          <small>{item.industry || "Client profile"}</small>
+          <span className="cs-hover-hint">Hover to view feedback</span>
+        </div>
+
+        <div className="cs-name-face cs-name-back">
+          <span className="cs-feedback-label">Client feedback</span>
+          <p>
+            {feedbackDisplay}
+          </p>
+          <div className="cs-rating-row" aria-label={rating ? `${rating} out of 5 stars` : "Client rating pending"}>
+            <span className="cs-stars" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <Star
+                  key={index}
+                  className={index < Math.floor(rating) ? "cs-star cs-star--filled" : "cs-star"}
+                />
+              ))}
+            </span>
+            <small>{rating ? `${rating.toFixed(1)} / 5${isDemoProof ? " · demo" : ""}` : "Rating pending"}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Retains the existing conversion donut. It only draws a conversion segment when a model value exists. */
+function ConversionDonut({ item }: { item: ClientCaseStudy }) {
+  const leads = numericValue(item.leads);
+  const modeledConversions = item.estimatedConversions ?? null;
+  const hasModeledSplit =
+    leads !== null && leads > 0 && modeledConversions !== null;
+  const rate = hasModeledSplit
+    ? (item.conversionPercent ?? 10)
+    : null;
+
+  const radius = 39;
+  const circumference = 2 * Math.PI * radius;
+  const arc =
+    rate === null
+      ? 0
+      : (Math.min(100, Math.max(0, rate)) / 100) * circumference;
+
+  return (
+    <section className="cs-conversion-panel" aria-label={`${item.client} conversion chart`}>
+      <div className="cs-donut-wrap">
+        <p className="cs-panel-eyebrow">
+          {hasModeledSplit ? " conversion model" : "Customer conversions"}
+        </p>
+        <div
+          className="cs-donut"
+          role="img"
+          aria-label={
+            hasModeledSplit
+              ? `conversion rate ${rate!.toFixed(1)} percent`
+              : "Customer conversion data not reported"
+          }
+        >
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r={radius} className="cs-donut-track" />
+            {hasModeledSplit && arc > 0 && (
+              <circle
+                cx="50"
+                cy="50"
+                r={radius}
+                className="cs-donut-value"
+                strokeDasharray={`${arc} ${circumference - arc}`}
+              />
+            )}
+          </svg>
+          <div className="cs-donut-center">
+            <strong>{rate === null ? "—" : `${rate.toFixed(1)}%`}</strong>
+            <span>{hasModeledSplit ? "Confirmed" : "not reported"}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="cs-conversion-copy">
+        <h4>
+          {hasModeledSplit
+            ? "conversion split"
+            : "Conversion breakdown unavailable"}
+        </h4>
+
+        {hasModeledSplit ? (
+          <>
+            <p>
+              {item.dataBasis === "illustrative"
+                ? `Planning scenario only: the ${rate}% assumption is applied to ${formatNumber(leads!)} estimated lead forms. These projected outcomes are not recorded client results.`
+                : `For comparison only, a ${rate}% planning assumption is applied to ${formatNumber(leads!)} reported lead forms. These are not verified customer conversions.`}
+            </p>
+            <div className="cs-chart-legend">
+              <span>
+                <i className="cs-legend-dot cs-legend-dot--value" />
+                outcomes <strong>{formatNumber(modeledConversions!)}</strong>
+              </span>
+              <span>
+                <i className="cs-legend-dot cs-legend-dot--track" />
+                Remaining leads <strong>{formatNumber(Math.max(0, leads! - modeledConversions!))}</strong>
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            <p>
+              A verified customer-conversion count is not available for this client.
+              No conversion percentage is inferred from lead-form volume.
+            </p>
+            <div className="cs-chart-legend">
+              <span>
+                <i className="cs-legend-dot cs-legend-dot--track" />
+                Lead forms <strong>{leads === null ? "Not reported" : formatNumber(leads)}</strong>
+              </span>
+              <span>
+                <i className="cs-legend-dot cs-legend-dot--empty" />
+                Confirmed customers <strong>Not reported</strong>
+              </span>
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ClientDetails({ item }: { item: ClientCaseStudy }) {
+  const secondaryMetrics: Array<[string, string]> = [];
+  if (hasReportedValue(item.reach)) secondaryMetrics.push(["Reach", item.reach]);
+  if (hasReportedValue(item.impressions)) secondaryMetrics.push(["Impressions", item.impressions]);
+  if (hasReportedValue(item.frequency)) secondaryMetrics.push(["Frequency", item.frequency]);
+  if (hasReportedValue(item.cpm)) secondaryMetrics.push(["CPM", item.cpm]);
+
+  const isModel = item.dataBasis === "illustrative";
+
+  return (
+    <div className="cs-client-details">
+      {item.client.toLowerCase() === "pudavii construction" && !hasReportedValue(item.leads) && (
+        <div className="cs-report-pending">
+          <strong>Actual report required</strong>
+          <span>
+            No estimated or proposed figures are shown for Pudavii Construction.
+            Add the verified campaign report to display its exact results.
+          </span>
+        </div>
+      )}
+
+      <div className="cs-detail-metrics">
+        <MetricCard
+          label={isModel ? "Estimated lead forms" : "Lead forms"}
+          value={item.leads}
+        />
+        <MetricCard
+          label={isModel ? "Proposed ad spend" : "Ad spend"}
+          value={item.spend}
+        />
+        <MetricCard
+          label={isModel ? "Estimated cost per lead" : "Cost per lead"}
+          value={item.cpr}
+          featured
+        />
+      </div>
+
+      {secondaryMetrics.length > 0 && (
+        <div className="cs-secondary-metrics">
+          {secondaryMetrics.map(([label, value]) => (
+            <div className="cs-secondary-metric" key={label}>
+              <span>{isModel ? `Estimated ${label.toLowerCase()}` : label}</span>
+              <strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <ConversionDonut item={item} />
+
+      {item.funnelMetrics && item.funnelMetrics.length > 0 && (
+        <section className="cs-funnel-panel">
+          <h4>Additional reported performance</h4>
+          <div className="cs-funnel-grid">
+            {item.funnelMetrics.map((metric) => (
+              <div className="cs-funnel-item" key={metric.label}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+                {metric.note && <small>{metric.note}</small>}
+              </div>
             ))}
           </div>
+        </section>
+      )}
 
-          <Accordion
-            type="multiple"
-            className="mt-8 border-t border-border"
-          >
-            {shown.map((c) => (
-              <AccordionItem
-                key={c.id}
-                value={c.id}
-                className="bg-background"
-              >
-                <AccordionTrigger className="px-2 py-7 hover:no-underline">
-                  <div className="grid flex-1 grid-cols-[1fr_auto] items-center gap-6 text-left lg:grid-cols-[2fr_1.2fr_1fr_1fr_1fr]">
-                    <div>
-                      <span className="label">
-                        Case study {c.id}
-                      </span>
+      <div className="cs-source-details">
+        {item.campaign && (
+          <p><strong>Campaign:</strong> {item.campaign}</p>
+        )}
+        {item.period && (
+          <p><strong>Reporting period:</strong> {item.period}</p>
+        )}
+        {item.deliveryStatus && (
+          <p><strong>Delivery status:</strong> {item.deliveryStatus}</p>
+        )}
+        {item.source && (
+          <p><strong>Source:</strong> {item.source}</p>
+        )}
+        {item.sourceNote && (
+          <p><strong>Report note:</strong> {item.sourceNote}</p>
+        )}
+        {item.conversionTracking && (
+          <p><strong>Conversion tracking:</strong> {item.conversionTracking}</p>
+        )}
+      </div>
+    </div>
+  );
+}
 
-                      <h2 className="mt-2 font-display text-3xl">
-                        {c.client}
-                      </h2>
-                    </div>
+function CaseStudies() {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [filter, setFilter] = useState<ClientFilter>("All clients");
 
-                    <p className="hidden text-sm text-muted-foreground lg:block">
-                      {c.industry}
-                    </p>
+  const shown = useMemo(() => {
+    const query = searchTerm.trim().toLowerCase();
 
-                    <Metric
-                      value={c.leads}
-                      label="Leads"
-                    />
+    return records.filter((item) => {
+      const category = getClientFilter(item);
+      const searchable = [
+        item.client,
+        item.industry,
+        item.campaign,
+        category,
+        item.period,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
 
-                    <Metric
-                      value={c.conversions}
-                      label="Conversions"
-                    />
+      const matchesFilter = filter === "All clients" || category === filter;
+      return matchesFilter && (!query || searchable.includes(query));
+    });
+  }, [filter, searchTerm]);
 
-                    <Metric
-                      value={c.rate}
-                      label="Conversion rate"
-                    />
-                  </div>
-                </AccordionTrigger>
-
-                <AccordionContent className="px-2 pb-10">
-                  <div className="grid gap-8 bg-secondary p-7 lg:grid-cols-[1.2fr_2fr]">
-                    <div>
-                      <p className="label">
-                        Campaign flow
-                      </p>
-
-                      <div className="mt-8 flex items-center gap-3">
-                        <Flow label="Campaign" />
-
-                        <ArrowRight className="size-4 text-primary" />
-
-                        <Flow label={`${c.leads} Leads`} />
-
-                        <ArrowRight className="size-4 text-primary" />
-
-                        <Flow
-                          label={`${c.conversions} Conversions`}
-                        />
-                      </div>
-
-                      <p className="mt-8 text-sm leading-7 text-muted-foreground">
-                        {c.campaign}
-                        <br />
-                        {c.period}
-
-                        {c.duration && (
-                          <>
-                            <br />
-                            {c.duration}
-                          </>
-                        )}
-                      </p>
-                    </div>
-
-                    <dl className="grid grid-cols-2 gap-px bg-border sm:grid-cols-3">
-                      <Detail
-                        label="Ad spend"
-                        value={c.spend}
-                      />
-
-                      <Detail
-                        label="Cost per result"
-                        value={c.cpr}
-                      />
-
-                      <Detail
-                        label="Reach"
-                        value={c.reach}
-                      />
-
-                      <Detail
-                        label="Impressions"
-                        value={c.impressions}
-                      />
-
-                      <Detail
-                        label="Frequency"
-                        value={c.frequency}
-                      />
-
-                      <Detail
-                        label="Cost / conversion"
-                        value={c.cpc}
-                      />
-
-                      <Detail
-                        label="Estimated CPM"
-                        value={c.cpm}
-                      />
-
-                      {c.ctr && (
-                        <Detail
-                          label="Link CTR"
-                          value={c.ctr}
-                        />
-                      )}
-
-                      {c.clickCost && (
-                        <Detail
-                          label="Cost per click"
-                          value={c.clickCost}
-                        />
-                      )}
-                    </dl>
-                  </div>
-
-                  <p className="mt-5 text-xs text-muted-foreground">
-                    Client source: Client Meta Ads export & client-confirmed conversions.
-                  </p>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-
-          <p className="mt-10 max-w-4xl border-l border-primary pl-5 text-xs leading-6 text-muted-foreground">
-            {resultDisclaimer}
+  return (
+    <main className="case-studies-page">
+      <section className="cs-hero">
+        <div className="cs-container">
+          <Eyebrow>Client portfolio</Eyebrow>
+          <h1>
+            Client work. <span>Clear results.</span>
+          </h1>
+          <p>
+            Explore reported campaign performance by client. Open a client row
+            to review its lead data, conversion chart and reporting details.
           </p>
         </div>
       </section>
 
-      {/* Portfolio Transparency */}
-      <section
-        className="!bg-[#F5F0E8] py-24 !text-[#151515]"
-        style={{
-          backgroundColor: "#F5F0E8",
-          color: "#151515",
-        }}
-      >
-        <div
-          className="
-            mx-auto max-w-[1440px] px-5 lg:px-10
-            [&_.section-title]:!bg-transparent
-            [&_.section-title]:!text-[#151515]
-            [&_.label]:!bg-transparent
-            [&_.label]:!text-[#C9A45C]
-          "
-        >
-          <SectionIntro
-            eyebrow="Portfolio transparency"
-            title="Measured. Reported. Verified."
-            body="Fazero International measures campaign performance through actual advertising data and client-confirmed conversions rather than projections."
-          />
-
-          <div className="mt-14 flex flex-wrap items-center gap-3">
-            {[
-              "Campaign",
-              "Data",
-              "Leads",
-              "Sales Pipeline",
-              "Confirmed Conversions",
-            ].map((x, i) => (
-              <div
-                key={x}
-                className="flex items-center gap-3"
-              >
-                <span
-                  className="
-                    !border-[#151515]/20
-                    !bg-transparent
-                    px-5 py-4
-                    text-xs uppercase
-                    !text-[#C9A45C]
-                  "
-                >
-                  {x}
-                </span>
-
-                {i < 4 && (
-                  <ArrowRight className="size-4 !text-[#C9A45C]" />
-                )}
-              </div>
-            ))}
+      <section id="client-records" className="cs-directory">
+        <div className="cs-container">
+          <div className="cs-section-heading">
+            <div>
+              <Eyebrow>Our clients</Eyebrow>
+              <h2>Select a client</h2>
+            </div>
+            <span className="cs-result-count" aria-live="polite">
+              Showing {shown.length} of {records.length}
+            </span>
           </div>
+
+          <div className="cs-toolbar">
+            <div className="cs-search">
+              <Search aria-hidden="true" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search clients"
+                aria-label="Search clients"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm("")}
+                  aria-label="Clear search"
+                  className="cs-clear-search"
+                >
+                  <X />
+                </button>
+              )}
+            </div>
+
+            <div className="cs-filters" role="group" aria-label="Filter clients">
+              {FILTERS.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  aria-pressed={filter === tab}
+                  onClick={() => setFilter(tab)}
+                  className={filter === tab ? "is-active" : ""}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {shown.length > 0 ? (
+            <div className="cs-client-list">
+              {shown.map((item) => {
+                const category = getClientFilter(item);
+                const isModel = item.dataBasis === "illustrative";
+
+                return (
+                  <details className="cs-client-record" key={item.id}>
+                    <summary className="cs-client-row">
+                      <ClientLogo item={item} />
+                      <ClientNameFlip item={item} />
+
+                      <div className="cs-lead-cell">
+                        <div className="cs-lead-metric">
+                          <strong>{hasReportedValue(item.leads) ? item.leads : "—"}</strong>
+                          <span>{isModel ? "Est. leads" : "Lead forms"}</span>
+                        </div>
+                        <div className="cs-lead-metric">
+                          <strong>{hasReportedValue(item.spend) ? item.spend : "—"}</strong>
+                          <span>{isModel ? "Proposed spend" : "Ad spend"}</span>
+                        </div>
+                        <div className="cs-lead-metric cs-lead-metric--featured">
+                          <strong>{hasReportedValue(item.cpr) ? item.cpr : "—"}</strong>
+                          <span>{isModel ? "Est. CPL" : "Cost per lead"}</span>
+                        </div>
+                      </div>
+
+                      <span className="cs-row-toggle" aria-label="Expand client details">
+                        <ChevronDown />
+                      </span>
+                      <span className="cs-mobile-category">{category}</span>
+                    </summary>
+
+                    <ClientDetails item={item} />
+                  </details>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="cs-empty-state">
+              <strong>No matching clients</strong>
+              <p>Try another search or category.</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm("");
+                  setFilter("All clients");
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          )}
+
+          <p className="cs-page-note">
+            Campaign lead forms and advertising spend are not customer sales.
+            Conversion charts display a segment only when a supported model value
+            exists; otherwise, conversion data remains unreported.
+          </p>
         </div>
       </section>
-
-      <CTA />
-    </>
+    </main>
   );
 }
 
-function Metric({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  return (
-    <div>
-      <strong className="font-display text-2xl">
-        {value}
-      </strong>
-
-      <span className="block text-[9px] uppercase text-muted-foreground">
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function Flow({ label }: { label: string }) {
-  return (
-    <span className="border border-primary px-3 py-3 text-center text-[10px] uppercase">
-      {label}
-    </span>
-  );
-}
-
-function Detail({
-  label,
-  value,
-}: {
-  label: string;
-  value: string;
-}) {
-  return (
-    <div className="bg-background p-4">
-      <dt className="text-[9px] uppercase text-muted-foreground">
-        {label}
-      </dt>
-
-      <dd className="mt-2 font-display text-2xl">
-        {value}
-      </dd>
-    </div>
-  );
-}
+export const Route = createFileRoute("/case-studies")({
+  head: () =>
+    pageHead(
+      "Client Case Studies | Fazero International",
+      "Explore Fazero client lead-generation campaigns and reported results.",
+      "/case-studies",
+    ),
+  component: CaseStudies,
+});

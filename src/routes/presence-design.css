@@ -1,0 +1,520 @@
+/* Presence page — unified Fazero navy / slate / amber / cream / cyan palette. */
+.presence-page {
+  --presence-ink: #0B132B;
+  --presence-green: #1C2541;
+  --presence-sage: #52627A;
+  --presence-canvas: var(--fazero-cream-soft, #F7F8FA);
+  --presence-soft: var(--fazero-cream-tint, #EEF2F6);
+  --presence-copy: #52627A;
+  --presence-muted: #52627A;
+  --presence-border: var(--fazero-border, #E2E8F0);
+  min-height: 100vh;
+  color: var(--presence-ink);
+  background: var(--presence-canvas);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.presence-page h1,
+.presence-page h2,
+.presence-page h3,
+.presence-page p,
+.presence-page a,
+.presence-page span,
+.presence-page strong,
+.presence-page small {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.presence-container {
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
+}
+
+.presence-page .section-kicker {
+  margin: 0;
+  color: var(--presence-green);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+/* Intro */
+.presence-hero {
+  padding: 112px 0 34px;
+  border-bottom: 1px solid var(--fazero-border, #E2E8F0);
+  background: var(--presence-canvas);
+}
+
+.presence-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  align-items: end;
+  gap: clamp(28px, 4vw, 64px);
+}
+
+.presence-hero-main h1 {
+  max-width: 760px;
+  margin: 16px 0 0;
+  color: var(--presence-ink);
+  font-size: clamp(38px, 4.2vw, 60px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+
+.presence-hero-main h1 span {
+  display: block;
+  margin-top: 4px;
+  color: var(--presence-green);
+  font-weight: 500;
+}
+
+.presence-hero-support > p:first-child {
+  margin: 0;
+  color: #52627A;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.presence-disclaimer {
+  margin: 11px 0 0;
+  color: #52627A;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.presence-hero-summary {
+  display: grid;
+  grid-template-columns: 180px 220px minmax(220px, 1fr);
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding-top: 17px;
+  border-top: 1px solid var(--fazero-border, #E2E8F0);
+}
+
+.presence-summary-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.presence-summary-stat strong {
+  color: var(--presence-green);
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+
+.presence-summary-stat span,
+.presence-hero-summary > p {
+  color: #52627A;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.presence-hero-summary > p {
+  justify-self: end;
+  margin: 0;
+  text-align: right;
+}
+
+/* Location directory */
+.presence-directory {
+  padding: 42px 0 72px;
+  border-top: 1px solid var(--fazero-border, #E2E8F0);
+  background: #fff;
+}
+
+.presence-directory-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr);
+  align-items: end;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+
+.presence-directory-heading h2 {
+  max-width: 660px;
+  margin: 10px 0 0;
+  color: var(--presence-ink);
+  font-size: clamp(27px, 3vw, 38px);
+  font-weight: 650;
+  line-height: 1.16;
+  letter-spacing: -.04em;
+}
+
+.presence-directory-heading > p {
+  max-width: 450px;
+  margin: 0;
+  color: #52627A;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.presence-market-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+
+/* India and International each occupy a complete row, not separate columns. */
+.presence-market-group {
+  min-width: 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--fazero-border, #E2E8F0);
+}
+
+.presence-market-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.presence-market-heading-copy {
+  min-width: 0;
+}
+
+.presence-market-intro h2 {
+  margin: 8px 0 0;
+  color: var(--presence-ink);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+}
+
+.presence-market-intro p {
+  max-width: 560px;
+  margin: 7px 0 0;
+  color: #52627A;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.presence-market-count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0;
+  color: var(--presence-green);
+  white-space: nowrap;
+}
+
+.presence-market-count strong {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -.04em;
+}
+
+.presence-market-count > span {
+  color: #52627A;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+/* Individual city / market image cards */
+.presence-market-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.presence-market-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--fazero-border, #E2E8F0);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--presence-ink);
+  text-decoration: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.presence-card-image-placeholder {
+  position: relative;
+  display: flex;
+  min-height: 190px;
+  aspect-ratio: 1.35 / 1;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 14px;
+  background: var(--fazero-cream-tint, #EEF2F6);
+  color: var(--presence-green);
+}
+
+/* Label and caption styling inside the image area. */
+.presence-image-index,
+.presence-image-placeholder-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.presence-image-index {
+  display: inline-flex;
+  min-width: 31px;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--fazero-border, #E2E8F0);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--presence-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.presence-image-placeholder-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.presence-image-placeholder-copy strong {
+  color: var(--presence-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.presence-image-placeholder-copy small {
+  color: #52627A;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.presence-market-card-content {
+  display: flex;
+  min-height: 120px;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 16px 14px;
+}
+
+.presence-market-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.presence-market-copy h3 {
+  margin: 0;
+  color: var(--presence-ink);
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.presence-market-copy p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #52627A;
+  font-size: 11px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.presence-market-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--presence-green);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.presence-market-card:hover {
+  border-color: #52627A;
+  box-shadow: 0 8px 22px var(--fazero-border, #E2E8F0);
+  transform: translateY(-3px);
+}
+
+.presence-market-card:hover .presence-market-copy h3,
+.presence-market-card:focus-visible .presence-market-copy h3 {
+  color: var(--presence-sage);
+}
+
+.presence-market-card:hover .presence-market-action {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.presence-market-card:focus-visible {
+  outline: 2px solid var(--presence-green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .presence-market-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .presence-hero-main,
+  .presence-directory-heading {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .presence-market-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .presence-container {
+    width: min(100% - 32px, 1320px);
+  }
+
+  .presence-hero {
+    padding: 96px 0 27px;
+  }
+
+  .presence-hero-main h1 {
+    font-size: clamp(34px, 8.5vw, 46px);
+  }
+
+  .presence-hero-support > p:first-child {
+    font-size: 13px;
+  }
+
+  .presence-hero-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+    margin-top: 21px;
+  }
+
+  .presence-summary-stat {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .presence-hero-summary > p {
+    grid-column: 1 / -1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .presence-directory {
+    padding: 32px 0 46px;
+  }
+
+  .presence-market-groups {
+    gap: 38px;
+  }
+
+  .presence-market-intro {
+    align-items: flex-start;
+  }
+
+  .presence-market-list {
+    gap: 13px;
+  }
+
+  .presence-card-image-placeholder {
+    min-height: 150px;
+  }
+
+  .presence-market-card-content {
+    min-height: 124px;
+    padding: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .presence-market-list {
+    grid-template-columns: 1fr;
+  }
+
+  .presence-card-image-placeholder {
+    min-height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .presence-market-card {
+    transition: none;
+  }
+}
+/* Location card image */
+.presence-card-image-placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.presence-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Subtle rectangular overlay for text contrast; no decorative circle or border. */
+.presence-card-image-placeholder::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 19, 43, 0.02) 20%,
+    rgba(11, 19, 43, 0.60) 100%
+  );
+  pointer-events: none;
+}
+
+.presence-image-index,
+.presence-image-placeholder-copy {
+  position: absolute;
+  z-index: 2;
+}
+
+
+/* Shared visual polish: accessible focus, predictable sizing and restrained transitions. */
+.presence-page *,
+.presence-page *::before,
+.presence-page *::after {
+  box-sizing: border-box;
+}
+
+.presence-page a,
+.presence-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.presence-page a:focus-visible,
+.presence-page button:focus-visible,
+.presence-page input:focus-visible,
+.presence-page textarea:focus-visible,
+.presence-page select:focus-visible {
+  outline: 2px solid #16869A;
+  outline-offset: 3px;
+}

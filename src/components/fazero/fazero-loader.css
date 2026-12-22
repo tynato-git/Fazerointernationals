@@ -1,0 +1,93 @@
+.fazero-global-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(251, 242, 232, 0.97);
+}
+
+.fazero-global-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.fazero-global-loader__visual {
+  position: relative;
+  width: 92px;
+  height: 92px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fazero-global-loader__ring {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  animation: fazero-ring-rotation 1.1s linear infinite;
+}
+
+.fazero-global-loader__track {
+  fill: none;
+  stroke: var(--fazero-border, #D8DDE5);
+  stroke-width: 2.5;
+}
+
+.fazero-global-loader__arc {
+  fill: none;
+  stroke: #D97706;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 75 195;
+}
+
+.fazero-global-loader__logo {
+  width: 46px;
+  height: 46px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #1C2541;
+  color: #1C2541;
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.fazero-global-loader__name {
+  color: #0B132B;
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+@keyframes fazero-ring-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fazero-global-loader__ring {
+    animation: none;
+  }
+}

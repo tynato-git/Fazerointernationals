@@ -1,18 +1,514 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowRight, Globe2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LineNetwork } from "@/components/fazero/LineNetwork";
-import { CTA, Eyebrow, ResultsBand, SectionIntro, ServicesGrid } from "@/components/fazero/Sections";
+import mech from "../assets/Mechtal-01.jpg";
+import {
+  Eyebrow,
+  ResultsBand,
+  SectionIntro,
+} from "@/components/fazero/Sections";
+import { caseStudies, resources } from "@/lib/fazero-data";
 import { pageHead } from "@/lib/seo";
-import { resources } from "@/lib/fazero-data";
-const description="Fazero International helps businesses grow through digital marketing, SEO, AEO, GEO, AI implementation, technology solutions, referral marketing, business strategy and sales consulting across India, Dubai, UAE, Malaysia and the USA.";
-export const Route=createFileRoute("/")({head:()=>({...pageHead("Fazero International | Business Growth Consultancy, Digital Marketing & AI",description,"/"),scripts:[{type:"application/ld+json",children:JSON.stringify({"@context":"https://schema.org","@type":"ProfessionalService",name:"Fazero International",description,areaServed:["India","United Arab Emirates","Malaysia","United States"]})}]}),component:Index});
-function Index(){return <>
-<section className="relative min-h-[92vh] overflow-hidden bg-secondary pt-20"><LineNetwork/><div className="relative mx-auto grid min-h-[calc(92vh-5rem)] max-w-[1440px] content-center px-5 py-20 lg:px-10"><div className="reveal-up max-w-5xl"><Eyebrow>Business Growth Consultancy</Eyebrow><h1 className="font-display text-6xl leading-[.9] sm:text-7xl lg:text-[7.5rem]">Turn Your Business Potential Into <em className="font-normal text-primary">Measurable Growth.</em></h1><p className="mt-8 max-w-2xl text-base leading-8 text-foreground/65">Fazero International helps businesses build stronger brands, acquire customers, adopt emerging technologies, implement AI, improve sales and create scalable growth strategies across global markets.</p><div className="mt-9 flex flex-wrap gap-3"><Button asChild className="h-14 rounded-none px-6"><Link to="/contact">Book a Consultation <ArrowRight/></Link></Button><Button asChild variant="outline" className="h-14 rounded-none bg-background/30 px-6"><Link to="/services">Explore Our Services <ArrowDownRight/></Link></Button></div></div><div className="absolute bottom-7 right-5 hidden border border-foreground/15 bg-background/45 p-5 backdrop-blur md:block lg:right-10"><p className="label mb-4">Portfolio snapshot</p><div className="flex gap-8"><Data value="2,449+" label="Leads"/><Data value="236" label="Conversions"/><Data value="5" label="Programs"/></div></div></div></section>
-<section className="py-24"><div className="mx-auto max-w-[1440px] px-5 lg:px-10"><SectionIntro eyebrow="Integrated capability" title="Everything You Need to Build and Scale." body="Growth is not a single channel. We connect strategy, acquisition, technology and sales so each part of the business strengthens the next."/><ServicesGrid limit={6}/><div className="mt-8 text-right"><Button asChild variant="link"><Link to="/services">View every capability <ArrowRight/></Link></Button></div></div></section>
-<ResultsBand/>
-<section className="py-24"><div className="mx-auto max-w-[1440px] px-5 lg:px-10"><SectionIntro eyebrow="The growth framework" title="From Strategy to Scale." body="A connected operating path designed to turn insight into repeatable growth."/><div className="relative mt-16 grid gap-px bg-border lg:grid-cols-5">{[["01","Discover","Understand the business."],["02","Strategize","Build the roadmap."],["03","Build","Implement the solution."],["04","Accelerate","Optimize acquisition and conversion."],["05","Scale","Create repeatable systems."]].map(([n,t,d])=><div key={n} className="relative min-h-56 bg-background p-7"><span className="text-xs text-primary">{n}</span><h3 className="mt-14 font-display text-3xl">{t}</h3><p className="mt-3 text-sm text-muted-foreground">{d}</p><span className="absolute -right-1 top-1/2 z-10 size-2 bg-primary"/></div>)}</div></div></section>
-<section className="bg-secondary py-24"><div className="mx-auto max-w-[1440px] px-5 lg:px-10"><SectionIntro eyebrow="Search is changing" title="Be Found. Be the Answer. Be Understood."/><div className="mt-14 grid gap-5 lg:grid-cols-3">{[["SEO","Be Found.","Build visibility through technical strength, useful content and search intent."],["AEO","Be the Answer.","Structure clear answers for question-led discovery and answer engines."],["GEO","Be Understood by AI.","Clarify entities, expertise and context for generative search systems."]].map(([k,t,d])=><article key={k} className="relative overflow-hidden border border-border bg-background p-8"><div className="absolute -right-16 -top-16 size-48 rounded-full border border-primary/30"/><p className="label">{k}</p><h3 className="mt-12 font-display text-4xl">{t}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{d}</p></article>)}</div></div></section>
-<section className="overflow-hidden py-24"><div className="mx-auto grid max-w-[1440px] gap-14 px-5 lg:grid-cols-2 lg:items-center lg:px-10"><SectionIntro eyebrow="Our presence" title="Think Local. Build Global." body="Fazero works across market contexts in India, the UAE, Malaysia and the USA. These are markets we serve—not claims of physical offices."/><div className="relative aspect-[16/10] border border-border bg-secondary"><Globe2 className="absolute left-1/2 top-1/2 size-52 -translate-x-1/2 -translate-y-1/2 stroke-[.4] text-primary"/><svg className="absolute inset-0 size-full" viewBox="0 0 100 60"><path d="M18 37 C37 15 52 47 67 29 S83 20 91 31" fill="none" stroke="currentColor" strokeWidth=".35" className="flow-line text-primary"/>{[[18,37],[67,29],[80,22],[91,31]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="1" className="fill-primary"/>)}</svg><div className="absolute inset-x-5 bottom-5 grid grid-cols-4 text-center text-[10px] uppercase tracking-[.1em]"><span>India</span><span>Dubai</span><span>Malaysia</span><span>USA</span></div></div></div></section>
-<section className="py-24"><div className="mx-auto max-w-[1440px] px-5 lg:px-10"><div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end"><SectionIntro eyebrow="Growth intelligence" title="Ideas for the next market."/><Button asChild variant="outline" className="rounded-none"><Link to="/resources">Explore all resources <ArrowRight/></Link></Button></div><div className="mt-14 grid border-l border-t border-border lg:grid-cols-3">{resources.slice(0,3).map(r=><Link key={r.slug} to="/resources/$slug" params={{slug:r.slug}} className="group border-b border-r border-border p-7"><p className="label">{r.category}</p><h3 className="mt-10 font-display text-3xl group-hover:text-primary">{r.title}</h3><p className="mt-4 text-sm leading-7 text-muted-foreground">{r.excerpt}</p><ArrowRight className="mt-8 size-4 text-primary"/></Link>)}</div></div></section><CTA/></>}
-function Data({value,label}:{value:string;label:string}){return <div><strong className="font-display text-2xl">{value}</strong><span className="mt-1 block text-[9px] uppercase text-muted-foreground">{label}</span></div>}
+import "./home-redesign.css";
+import digi2 from "../assets/digital-marketing-3.webp";
+import russia from "../assets/russia.jpg";
+
+const description =
+  "Fazero International helps businesses grow through digital marketing, SEO, AEO, GEO, CRM solutions, technology solutions, referral marketing, business strategy and sales consulting across India, Russia, the UAE, Malaysia and the USA.";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    ...pageHead(
+      "Fazero International | Business Growth, Marketing & Technology",
+      description,
+      "/",
+    ),
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          name: "Fazero International",
+          description,
+          areaServed: [
+            "India",
+            "Russia",
+            "United Arab Emirates",
+            "Malaysia",
+            "United States",
+          ],
+        }),
+      },
+    ],
+  }),
+  component: HomePage,
+});
+
+function ImageFrame({
+  src,
+  alt,
+  eyebrow,
+  title,
+  className = "",
+}: {
+  src: string;
+  alt: string;
+  eyebrow: string;
+  title?: string;
+  className?: string;
+}) {
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+
+  return (
+    <div className={`home-image-frame ${className}`}>
+      {!imageUnavailable ? (
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          onError={() => setImageUnavailable(true)}
+        />
+      ) : (
+        <div className="home-image-fallback">
+          <span>Image placeholder</span>
+          <strong>{title}</strong>
+          <small>Add image: {src}</small>
+        </div>
+      )}
+
+      <div className="home-image-caption">
+        <span>{eyebrow}</span>
+        <strong>{title}</strong>
+      </div>
+    </div>
+  );
+}
+
+function HomePage() {
+  const featured =
+    caseStudies.find((item) => item.client === "FMS") ??
+    caseStudies.find((item) => item.hasReport) ??
+    caseStudies[0];
+
+  const secondary = caseStudies.filter(
+    (item) => item.client !== featured?.client,
+  );
+
+  const featuredResource = resources[0];
+
+  return (
+    <div className="home-v2">
+
+      {/* HOMEPAGE HERO BANNER */}
+      <section
+        className="home-hero-v2"
+        style={{ backgroundImage: `url("${digi2}")` }}
+      >
+        <div className="site-container home-hero-v2-grid">
+
+          {/* LEFT CONTENT */}
+          <div className="home-hero-v2-copy">
+            <Eyebrow>Business growth consultancy</Eyebrow>
+
+            <h1>
+              Strategy, marketing and technology—working together to grow
+              your business.
+            </h1>
+
+            <p>
+              Fazero International helps businesses attract customers,
+              strengthen digital visibility, improve sales processes and
+              put practical technology to work.
+            </p>
+
+            <div className="home-hero-v2-actions">
+              <Button
+                asChild
+                className="h-11 rounded-md bg-[#F4F6F4] px-5 font-semibold text-[#1B2D38] hover:bg-white"
+              >
+                <Link to="/contact">
+                  Discuss your growth plan
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </Button>
+
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 rounded-md border-white/45 bg-white/10 px-5 text-white hover:bg-white/15 hover:text-white"
+              >
+                <Link to="/services">
+                  Explore services
+                  <ArrowRight aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+
+            <div className="home-hero-v2-note">
+              <span>Business strategy</span>
+              <span>Customer acquisition</span>
+              <span>Technology &amp; sales</span>
+            </div>
+          </div>
+
+          {/* RIGHT CAPABILITIES PANEL */}
+          <aside
+            className="home-hero-v2-panel"
+            aria-label="Connected growth capabilities"
+          >
+            <div className="home-hero-v2-panel-topline">
+              <span>THE FAZERO APPROACH</span>
+              <span>FZ / 01</span>
+            </div>
+
+            <p className="home-hero-v2-panel-intro">
+              One connected plan for business growth.
+            </p>
+
+            <div className="home-hero-v2-panel-item">
+              <span>01</span>
+              <div>
+                <strong>Strategy</strong>
+                <small>Set the direction and priorities.</small>
+              </div>
+              <Check aria-hidden="true" />
+            </div>
+
+            <div className="home-hero-v2-panel-item">
+              <span>02</span>
+              <div>
+                <strong>Marketing</strong>
+                <small>Attract and engage the right audience.</small>
+              </div>
+              <Check aria-hidden="true" />
+            </div>
+
+            <div className="home-hero-v2-panel-item">
+              <span>03</span>
+              <div>
+                <strong>Technology &amp; sales</strong>
+                <small>Connect systems, leads and execution.</small>
+              </div>
+              <Check aria-hidden="true" />
+            </div>
+
+            <div className="home-hero-v2-panel-footer">
+              Built around your market, model and business priorities.
+            </div>
+          </aside>
+        </div>
+
+        {/* BOTTOM CAPABILITY STRIP */}
+        <div className="home-hero-v2-bottom" aria-hidden="true">
+          <span>STRATEGY</span>
+          <i />
+          <span>MARKETING</span>
+          <i />
+          <span>TECHNOLOGY</span>
+          <i />
+          <span>GROWTH</span>
+        </div>
+      </section>
+
+      <ResultsBand />
+
+      {/* POSITIONING */}
+      {/* <section className="home-positioning-section">
+        <div className="site-container home-positioning-grid">
+          <div>
+            <Eyebrow>One connected growth approach</Eyebrow>
+            <h2>Bring the important parts of growth into one plan.</h2>
+          </div>
+
+          <div className="home-positioning-copy">
+            <p>
+              Marketing, technology and sales are more effective when they
+              support the same business objective. We help identify what
+              needs attention, connect the right capabilities and make
+              progress easier to measure.
+            </p>
+
+            <Link to="/about" className="home-text-link">
+              Learn about Fazero
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+
+            <div className="home-principles">
+              <span>01&nbsp; Strategy</span>
+              <span>02&nbsp; Acquisition</span>
+              <span>03&nbsp; Systems</span>
+              <span>04&nbsp; Conversion</span>
+            </div>
+          </div>
+        </div>
+      </section> */}
+
+      {/* SERVICES SECTION - PRESERVED */}
+      {/* <section className="home-services-section">
+        <div className="site-container">
+          <SectionIntro
+            eyebrow="Services"
+            title="Capabilities built around business priorities."
+            body="Choose the support your business needs across customer acquisition, digital visibility, technology, AI and sales."
+          />
+          <ServicesGrid limit={9} />
+          <div className="home-section-link-row">
+            <p>Nine defined capabilities, organized around three connected business needs.</p>
+            <Button asChild variant="outline" className="h-10 rounded-md">
+              <Link to="/services">
+                View all services <ArrowUpRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section> */}
+
+      {/* CLIENT WORK */}
+      {featured && (
+        <section className="home-work-section">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow="Selected client work"
+              title="Documented work. Clear performance."
+              body="Explore four client profiles and the lead-generation results available in their campaign reports."
+            />
+
+            <div className="home-featured-work">
+              {/* <div className="home-work-image">
+                {/* <div className="home-work-image-brand">
+                  <img
+                    // src={mech}
+                    alt="Mechtal company logo"
+                    className="home-work-logo"
+                  />
+                </div> */}
+
+                {/* <div className="home-work-image-copy">
+                  <span className="home-work-image-eyebrow">
+                    Featured client campaign
+                  </span>
+                  <p>{featured.campaign}</p>
+                  <h3>{featured.client}</h3>
+                  <span className="home-work-image-period">
+                    {featured.period}
+                  </span>
+                </div>
+              </div> */} 
+              <div className="home-work-image">
+  <div className="home-work-image-brand">
+    <img
+      src={mech}
+      alt="Mechtal company logo"
+      className="home-work-logo"
+    />
+  </div>
+
+  <div className="home-work-image-copy">
+    <span className="home-work-image-eyebrow">
+      Featured client campaign
+    </span>
+
+    <p>{featured.campaign}</p>
+
+    <h3>{featured.client}</h3>
+
+    <span className="home-work-image-period">
+      {featured.period}
+    </span>
+  </div>
+</div>
+
+              <div className="home-featured-work-details">
+                <div>
+                  <span className="home-data-label">
+                    Reported campaign
+                  </span>
+
+                  <h3>{featured.client}</h3>
+
+                  <p>
+                    {featured.campaign}. Reporting period: {featured.period}.
+                  </p>
+                </div>
+
+                <div className="home-work-metrics">
+                  <div>
+                    <strong>{featured.leads || "—"}</strong>
+                    <span>Lead forms</span>
+                  </div>
+
+                  <div>
+                    <strong>{featured.spend || "—"}</strong>
+                    <span>Ad spend</span>
+                  </div>
+
+                  <div>
+                    <strong>{featured.cpr || "—"}</strong>
+                    <span>Cost per lead</span>
+                  </div>
+                </div>
+
+                <Link to="/case-studies" className="home-text-link">
+                  View case studies
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="home-project-list">
+              {secondary.slice(0, 4).map((item) => (
+                <Link
+                  to="/case-studies"
+                  key={item.id}
+                  className="home-project-row"
+                >
+                  <span className="home-project-name">{item.client}</span>
+                  <span>{item.industry || item.category}</span>
+
+                  <strong>
+                    {item.leads ? `${item.leads} leads` : "Client profile"}
+                  </strong>
+
+                  <span>
+                    {item.cpr
+                      ? `${item.cpr} / lead`
+                      : "Campaign figures unavailable"}
+                  </span>
+
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PROCESS SECTION - PRESERVED */}
+      {/* <section className="home-process-section">
+        <div className="site-container">
+          <SectionIntro
+            eyebrow="How we work"
+            title="A clear process from first review to implementation."
+            body="The work begins with the business context, then moves through prioritization, delivery and review."
+          />
+          <FrameworkSteps />
+        </div>
+      </section> */}
+
+      {/* MARKETS */}
+      <section className="home-markets-section">
+        <div className="site-container home-markets-grid">
+          <div>
+            <Eyebrow>Markets we serve</Eyebrow>
+
+            <h2>Local understanding. International perspective.</h2>
+
+            <p>
+              Market needs vary by audience, competition and buying behavior.
+              Our planning reflects the market a business is seeking to reach.
+            </p>
+
+            <Link to="/presence" className="home-text-link">
+              Explore our market coverage
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="home-market-links">
+            {[
+              ["Chennai", "Tamil Nadu, India", "chennai"],
+              ["Russia", "Russian Federation", "russia"],
+              ["Malaysia", "Market exploration", "malaysia"],
+              ["United States", "Market strategy", "usa"],
+            ].map(([name, caption, slug]) => (
+              <Link
+                key={slug}
+                to="/locations/$slug"
+                params={{slug}}
+              >
+                <span>
+                  <strong>{name}</strong>
+                  <small>{caption}</small>
+                </span>
+
+                <ArrowUpRight aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* RESOURCES */}
+      {featuredResource && (
+        <section className="home-resources-section">
+          <div className="site-container">
+            <SectionIntro
+              eyebrow="Resources"
+              title="Practical guidance for better business decisions."
+              body="Explore guidance on customer acquisition, search visibility, AI and market expansion."
+            />
+
+            <div className="home-featured-resource">
+              <ImageFrame
+                src={russia}
+                alt="International business growth and customer acquisition planning"
+                eyebrow={featuredResource.category}
+                title="Featured business guide"
+                className="home-resource-image"
+              />
+
+              <div className="home-featured-resource-copy">
+                <span className="home-data-label">
+                  {featuredResource.category}
+                </span>
+
+                <h3>{featuredResource.title}</h3>
+
+                <p>{featuredResource.excerpt}</p>
+
+                <Link
+                  to="/resources/$slug"
+                  params={{ slug: featuredResource.slug }}
+                  className="home-text-link"
+                >
+                  Read the guide
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="home-resource-links">
+              {resources.slice(1, 4).map((resource) => (
+                <Link
+                  to="/resources/$slug"
+                  params={{ slug: resource.slug }}
+                  key={resource.slug}
+                >
+                  <span>
+                    <small>{resource.category}</small>
+                    <strong>{resource.title}</strong>
+                  </span>
+
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
+
+            <div className="home-section-link-row home-all-resources">
+              <span>More insights and practical guides</span>
+
+              <Link to="/resources" className="home-text-link">
+                Browse all resources
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* <CTA /> */}
+    </div>
+  );
+}

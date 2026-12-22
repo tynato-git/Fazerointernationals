@@ -30,3 +30,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Deployment artifacts and local archives
+.netlify/
+*.zip
+
+# Deployment output and local archives
+.vercel/
+.netlify/
