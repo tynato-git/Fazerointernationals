@@ -1,11 +1,9 @@
-
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { setGlobalLoading } from "@/components/fazero/loading-store";
 
 const SILENTFORMS_ENDPOINT = "https://silentforms.com/api/submit";
 const SILENTFORMS_KEY = import.meta.env.VITE_SILENTFORMS_KEY;
@@ -60,12 +58,6 @@ export function ContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [currentChallenge, setCurrentChallenge] = useState("");
-
-  useEffect(() => {
-    setGlobalLoading("contact-form", isSubmitting);
-
-    return () => setGlobalLoading("contact-form", false);
-  }, [isSubmitting]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -126,7 +118,9 @@ export function ContactForm() {
       <div className="border border-primary bg-secondary p-8">
         <CheckCircle2 className="size-8 text-primary" />
 
-        <h2 className="mt-5 font-display text-4xl">Thank you.</h2>
+        <h2 className="mt-5 font-display text-4xl">
+          Thank you.
+        </h2>
 
         <p className="mt-4 max-w-xl text-sm leading-7 text-muted-foreground">
           Your consultation request has been received successfully. We will
