@@ -28,7 +28,7 @@ const teamMembers = [
   },
   {
     name: "KARTHICK",
-    designation: "FOUNDER",
+    designation: "FOUNDER ",
     bio: "" as string,
     image:karthick,
   },
