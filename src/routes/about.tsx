@@ -32,12 +32,12 @@ const teamMembers = [
     bio: "" as string,
     image:karthick,
   },
-  // {
-  //   name: "MOHAMMED IBHRAHIM ",
-  //   designation: "FOUNDER",
-  //   bio: "" as string,
-  //   image: undefined as string | undefined,
-  // },
+  {
+    name: "MOHAMED ",
+    designation: "FOUNDER . STRATEGIST . TECHNOLOGIST",
+    bio: "" as string,
+    image: undefined as string | undefined,
+  },
 ];
 
 export const Route = createFileRoute("/about")({
@@ -121,7 +121,7 @@ function About() {
                   {member.image ? (
                     <img src={member.image} alt={`${member.name} — ${member.designation}`} loading="lazy" />
                   ) : (
-                    <span className="about-team-photo-placeholder" aria-label="Team portrait placeholder">ADD PHOTO</span>
+                    <span className="about-team-photo-placeholder" aria-label="Team portrait placeholder"></span>
                   )}
                 </div>
                 <div className="about-team-meta">
